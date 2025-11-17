@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vite-tomcat
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: vite-tomcat
+  template:
+    metadata:
+      labels:
+        app: vite-tomcat
+    spec:
+      containers:
+        - name: vite-tomcat
+          image: chandu1311/vite-tomcat:latest
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vite-tomcat-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: vite-tomcat
+  ports:
+    - port: 80
+      targetPort: 8080
